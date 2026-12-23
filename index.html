@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mon journal intime</title>
+<meta name="claude:search" content="Un journal intime à feuilleter, page par page, avec des entrées datées en français. Style carnet à spirale d’une série ado des années 2000, avec scotch, autocollants et écriture manuscrite.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Gochi+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--mur:#2f7de1;--raie:#3f8cee;--texte:#fff;--jaune:#ffd923;--encre:#17285c;--rouge:#e8382f;--papier:#fffdf2;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mur:#111d47;--raie:#172657;color-scheme:dark}}
+:root[data-theme="dark"]{--mur:#111d47;--raie:#172657;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:repeating-linear-gradient(45deg,var(--mur) 0 28px,var(--raie) 28px 56px);font-family:'Gochi Hand',cursive;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;overflow:hidden;color:var(--texte)}
+#livre{position:relative;width:min(88vw,420px);height:min(78%,620px);perspective:1600px}
+.page{position:absolute;inset:0;transform-origin:left center;transition:transform .8s ease,visibility 0s .8s;backface-visibility:hidden;border-radius:6px 18px 18px 6px;background:var(--papier);color:var(--encre);box-shadow:3px 4px 0 #0005}
+.page.tournee{transform:rotateY(-180deg);visibility:hidden}
+.page:not(.tournee){transition:transform .8s ease}
+.page::before{content:"";position:absolute;left:-9px;top:14px;bottom:14px;width:26px;background:repeating-linear-gradient(transparent 0 12px,#8a93a6 12px 17px,transparent 17px 26px);border-radius:8px}
+.entree{display:flex;flex-direction:column;height:100%;padding:34px 20px 22px 34px}
+.date{align-self:flex-start;font:28px 'Permanent Marker',cursive;background:var(--jaune);padding:4px 16px;transform:rotate(-3deg)}
+.texte{flex:1;overflow:auto;margin-top:16px;font-size:23px;line-height:32px;white-space:pre-wrap;background:repeating-linear-gradient(transparent 0 31px,#9cc3f5 31px 32px);background-attachment:local}
+.pied{display:flex;justify-content:space-between;align-items:end;font-size:30px;color:var(--rouge)}
+.pied small{font-size:17px;color:var(--encre)}
+.couv{background:var(--rouge);color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px 24px 24px 34px;cursor:pointer}
+h1{font:clamp(36px,11vw,56px)/1.1 'Permanent Marker',cursive;margin:0;text-shadow:3px 3px 0 var(--encre);transform:rotate(-4deg)}
+.scotch{background:var(--jaune);color:var(--encre);font-size:22px;padding:8px 18px;transform:rotate(3deg)}
+.etoile{font-size:64px;line-height:1;color:var(--jaune)}
+nav{display:flex;gap:14px;align-items:center;font-size:20px}
+button{font:18px 'Permanent Marker',cursive;background:var(--jaune);color:var(--encre);border:3px solid var(--encre);border-radius:30px;padding:8px 18px;box-shadow:0 4px 0 var(--encre);cursor:pointer}
+button:disabled{opacity:.4}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.page{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="livre" aria-live="polite"></main>
+<nav><button id="avant">Retour</button><span id="compteur"></span><button id="apres">Tourner</button></nav>
+<script>
+// Une ligne par date : écris le texte entre les guillemets `…`
+const entrees = [
+["27 janvier",`cher journal, nous somme le 27 janvier je parle a une fille, son nom est charlotte et je pense que j'ai un petit crush sur elle...
+
+quand son nom s'affiche, je souris comme un idiot. je fais genre je suis détendu, mais pas du tout. chut, c'est notre secret !`],
+["3 février",`cher journal, nous sommes une semaine plus tard et on s'est enfin avoué qu'on a un crush l'un sur l'autre ! je suis trop content je crois qu'on flirt pour de vrai !!..
+
+j'ai relu ses messages au moins douze fois. je crois que mon coeur fait du skateboard. comment je suis censé dormir maintenant ??`],
+["15 mars",`cher journal, aujourdhui on est le 15 mars, ça fait un peu plus d'un mois qu'on parle avec charlotte et je commence a avoir des sentiments de plus en plus forts pour elle !! je me demande si je serai pas entrain de tomber amoureux
+
+je pense à elle le matin, le soir, et entre les deux aussi. ça me fait un peu peur, mais le genre de peur qui donne envie de continuer.`],
+["9 avril",`cher journal, ajd est une journée speciale ! on a fait les coquins avec charlotte et on s'est découverts sur le coté sexuel, j'ai honte c'est la premiere fois que j'ai une experience avec une fille mais c'etait trop bien ! elle me parlait de maniere si sexy..
+
+j'étais rouge comme une tomate, mais avec elle je me suis senti en confiance. je ne donnerai aucun détail, même à toi journal !`],
+["23 avril",`mon journal mon cher journal, c'est fait ! elle m'a dit je t'aime !! de maniere si originale en plus, elle m'a avoué qu'elle est amoureuse de moi et donc j'ai ma réponse !! je l'aime aussi, elle a reussi a me faire pleurer...
+
+des larmes de mec trop heureux, hein. je crois que je vais me souvenir de ce moment toute ma vie. elle m'aime. MOI !!`],
+["8 mai",`journal, aujourdhui c'est la premiere fois qu'on s'embrouille de maniere serieuse avec charlotte... on ne se comprend pas sur certains points mais je sais qu'on est capable de trouver des solutions !!
+
+j'ai le coeur un peu lourd ce soir. mais je préfère galérer à la comprendre que faire comme si de rien n'était. on va se parler.`],
+["15 juin",`les tensions se sont calmées mon journyyy, on retrouve une ambiance cool et chaleureuse, j'ai perdu une grande partie de mon groupe d'amis mais elle est restée la elle.. ça me touche profondément
+
+ça fait bizarre, certains jours ça pique encore. mais savoir qu'elle est là, ça rend tout moins lourd.`],
+["5 juillet",`ca y est journal ! charlotte a enfin son appartement, elle vient tout juste de finir le démenagement, on attendait qu'elle soit tranquille.. d'ailleurs, c'est notre premier appel dans 20 minutes !! je stresse je sais pas comment ca va ettre mais j'ai trop hate
+
+j'ai déjà répété mon « salut » quatre fois. et si ma voix fait un truc bizarre ?? plus que 19 minutes...`],
+["11 juillet",`c'est son anniversaire ! je lui ai souhaité parmis les premiers je suis très heureux ! malheureusement je ne peux pas lui faire de cadeaux physiques mais j'espere que je pourrai lui apporter tout l'amour qu'elle merite pour ses 24 ans
+
+un jour je lui offrirai un vrai cadeau, avec un emballage super mal fait. en attendant, elle a tout mon coeur.`],
+["19 juillet",`elle part en vacances journyyy je vais me sentir seuuul, mais j'ai passé une excellente semaine a ses cotés on s'est appelés quasiment tout les jours tu te rends compte !!
+
+mon téléphone va s'ennuyer, et moi encore plus. j'espère qu'elle va bien profiter... et qu'elle pensera un tout petit peu à moi.`],
+["9 août",`elle revient enfin de vacances mon cher journal, elle est dans l'avion pour rentrer j'ai si hate, on faisait que de se chauffer et de faire les coquins je ne sais pas comment va se passer la soirée mais je pense que ca sera tres coquin
+
+je regarde l'heure toutes les deux minutes. atterris vite cha !! journal, ce soir je te ferme à clé.`],
+["11 août",`nous sommes deux jours apres, et on a passé les deux derniers jours a faire les cochons, on se rue dessus je commence a ne plus avoir le cardio elle est infatigable... mais j'aime trop c'est trop bien c'est mes meilleures experiences sexuelles de ma vie !!
+
+il faut que je me mette au footing, c'est urgent. en vrai, le mieux c'est d'être aussi proche d'elle.`],
+["19 août",`journal mon bon journal, nous sommes le 19 aout et c'est a mon tour de partir en vacances, on a passé une semaine de folie a deux avec charlotte elle va tellement me manqueer j'espere que ca va passer viite !!
+
+je fais ma valise mais ma tête reste ici. je lui ramènerai plein de choses à raconter.`],
+["3 septembre",`je viens de rentrer journal, on est le 3 septembre et les vacances se sont plutot mal passés, on s'est beaucoup embrouillé avec cha mais on a enfin tout reglé ! on a fait en sorte de faire des mises au point tout les mois pour avancer dans notre relation
+
+ça n'a pas été facile, mais je suis fier de nous. on apprend, à deux.`],
+["25 septembre",`on est le 25 septembre !! c'est mon anniversaire je viens d'avoir 22 ans ! charlotte m'a fait un cadeau tellement bien que j'en ai pleuré et en plus c'etait trop original je ne l'oublierai jamais , j'ai tellement hate de la retrouver et de lui donner tout l'amour que je peux
+
+22 ans et je pleure encore, bravo moi. c'est le genre de cadeau qui te fait sentir vraiment aimé.`],
+["16 octobre",`journyyy, le mois d'octobre se déroule plutot bien, on se dispute de temps en temps mais on arrange ca rapidement, on arrive a avancer et a faire les efforts qu'on s'est dits, ah d'ailleurs j'ai commencé la saga harry potter avec elle j'espere que je vais aimer la suite !
+
+surtout j'aime la regarder avec elle. si je pose trop de questions pendant le film, elle va me jeter un sort.`],
+["16 novembre",`cher journal, nous sommes le 16 novembre et on s'est fortement embrouillé avec charlotte, on s'est blessé on vient de se faire du mal mais j'espere serieusement qu'on pourra y sortir.. je me sens pas bien je vais aller pleurer..
+
+je déteste savoir qu'elle a mal aussi. ce soir je n'ai pas les bons mots. demain, quand on sera plus calmes, j'essaierai de l'écouter.`],
+["1er décembre",`on est le premier decembre !! jentends deja mariah carrey de partouuut c'est l'hiveeer, on s'est fait des petits calendriers de l'avent perso pour nous deux ! j'espere qu'on va passer un bon mois ensemble, on s'embrouille moins mais on a encore des petites choses a se dire..
+
+chaque case, c'est un petit bout de nous. et le reste, on se le dira doucement, avec un chocolat chaud.`],
+["18 décembre",`voila journy, on est le 18 decembre et on a fait la mise au point, on s'est donné pas mal d'efforts a faire, on compte avancer ensemble main dans la main pour notre relation, je lis tout ce qu'elle m'a dit tout les soirs elle merite que je sois encore meilleur pour elle !! qu'est ce que je l'aime..
+
+je ne serai pas parfait, mais je vais essayer pour de vrai. pour elle, et pour nous.`],
+["23 décembre",`cher journal, c'est la derniere fois que je t'écris, on est le 23 decembre et tout va bien avec charlotte, d'ailleurs tu seras le cadeau de cette case la ! merci de m'avoir accompagné durant toute l'année tu as été super, et si tu lis ca charlotte, sache que j'ai adoré chaque periode de l'année en ta compagnie, merci d'etre toujours la , je t'aime <3
+
+P.S. : tourne la dernière page doucement. notre histoire, elle, continue.`]
+];
+const signes = ["♥","★","♫","☺","✌"];
+const livre = document.getElementById("livre");
+const couv = `<section class="page couv"><div class="etoile">★</div><h1>Mon journal intime</h1><div class="scotch">Pour Charlotte ♥</div><div>Privé !! Défense de lire<br>(sauf si tu t’appelles Charlotte)</div><div>♫ ouvre-moi ♫</div></section>`;
+livre.innerHTML = couv + entrees.map(([d,t],i) =>
+ `<section class="page"><div class="entree"><div class="date">${d}</div><div class="texte">${t.replace(/</g,"&lt;")}</div><div class="pied"><small>page ${i+1}</small><span>${signes[i%5]}</span></div></div></section>`).join("");
+const pages = [...livre.children];
+pages.forEach((p,i) => p.style.zIndex = pages.length - i);
+let n = 0;
+function aller(v){
+  n = Math.max(0, Math.min(pages.length-1, v));
+  pages.forEach((p,i) => { p.classList.toggle("tournee", i<n); p.inert = i!==n; });
+  avant.disabled = n===0;
+  apres.disabled = n===pages.length-1;
+  compteur.textContent = n ? n+" / "+entrees.length : "";
+}
+avant.onclick = () => aller(n-1);
+apres.onclick = () => aller(n+1);
+pages[0].onclick = () => aller(1);
+addEventListener("keydown", e => { if(e.key==="ArrowRight") aller(n+1); if(e.key==="ArrowLeft") aller(n-1); });
+let x = 0;
+livre.addEventListener("touchstart", e => x = e.touches[0].clientX, {passive:true});
+livre.addEventListener("touchend", e => { const d = e.changedTouches[0].clientX - x; if(Math.abs(d)>50) aller(n + (d<0?1:-1)); });
+aller(0);
+</script>
+</body>
+</html>
